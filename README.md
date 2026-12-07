@@ -8,18 +8,29 @@
 
 所有脚本均可在 x86 Ubuntu 主机上以 **RKNN 模拟器**模式运行，无需连接开发板。
 
-## 环境准备
+## 环境配置
 
-RKNN 转换仅支持 x86_64 Ubuntu，Python 版本需与 wheel 匹配（1.5.x 支持 3.8/3.9/3.10）。
+**教程**：[野火 · RKNN Toolkit2 安装与介绍](https://doc.embedfire.com/linux/rk356x/Ai/zh/latest/lubancat_ai/env/toolkit2.html#toolkit2)
+
+系统需为 **x86_64 Ubuntu**，Python 版本需与 wheel 的 `cpXX` 对应（1.5.x → 3.8~3.10，2.x → 3.10/3.11）。
 
 ```bash
-# 1. rknn-toolkit2 无法用 pip 从 PyPI 安装，需从官方仓库下载 wheel
-#    https://github.com/airockchip/rknn-toolkit2
-pip install rknn_toolkit2-1.5.2-cp310-cp310-linux_x86_64.whl
+# 1. 创建并激活 venv（用对应版本的 python3，例如 python3.10）
+python3 -m venv .rknn-venv
+source .rknn-venv/bin/activate
 
-# 2. 其余依赖
+# 2. 安装 rknn-toolkit2（文件名按 Python 版本选择，见上方教程）
+git clone https://github.com/airockchip/rknn-toolkit2 --depth 1
+pip install -r rknn-toolkit2/packages/x86_64/requirements_cp310-1.5.2.txt
+pip install rknn-toolkit2/packages/x86_64/rknn_toolkit2-1.5.2-cp310-cp310-linux_x86_64.whl
+
+# 3. 安装本仓库其余依赖
 pip install -r requirements.txt
 ```
+
+验证：`python -c "from rknn.api import RKNN; RKNN()"` 能打印版本号即可。
+
+> 本仓库脚本全部在**模拟器**下运行，不需要板卡、adb 或 rknn_server；只有连板做性能/精度评估时才需要。
 
 ## 使用方法
 
