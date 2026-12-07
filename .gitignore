@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 转换产物
+exported/
+*.rknn
+
+# 运行输出
+/export_comparison.png
+/comparison.png
+*.npz
+
+# IDE 配置文件
+.vscode/

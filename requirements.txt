@@ -1,0 +1,9 @@
+# rknn-toolkit2 无法通过 PyPI 安装，需从 Rockchip 官方仓库下载对应
+# Python 版本的 wheel 后手工安装，例如：
+#   pip install rknn_toolkit2-1.5.2-cp310-cp310-linux_x86_64.whl
+# 官方仓库：https://github.com/airockchip/rknn-toolkit2
+
+numpy>=1.21
+onnxruntime>=1.12
+matplotlib>=3.5
+seaborn>=0.11
